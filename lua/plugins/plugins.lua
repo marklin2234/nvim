@@ -38,7 +38,6 @@ return {
     -- },
     {
         "nvim-telescope/telescope.nvim",
-        tag = "0.1.6",
         dependencies = {
             {
                 "nvim-telescope/telescope-fzf-native.nvim",
@@ -61,7 +60,6 @@ return {
                 function()
                     local builtin = require("telescope.builtin")
                     builtin.find_files({
-                        no_ignore = false,
                         hidden = true,
                     })
                 end,
@@ -143,6 +141,7 @@ return {
                 layout_config = { prompt_position = "top", width = 0.6 },
                 sorting_strategy = "ascending",
                 winblend = 0,
+                file_ignore_patterns = { "%.venv/", "%.venv$" },
                 mappings = {
                     n = {},
                 },
@@ -194,6 +193,9 @@ return {
         "neovim/nvim-lspconfig",
         opts = {
             servers = {
+                pyright = {
+                    filetypes = { "python", "cython" },
+                },
                 tsserver = {
                     enabled = false,
                 },
