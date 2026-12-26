@@ -13,8 +13,11 @@ return {
         "iamcco/markdown-preview.nvim",
         cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
         ft = { "markdown" },
+        init = function()
+            vim.g.mkdp_auto_close = 0
+        end,
         build = function()
-            vim.fn["mkdp#util#install"]()
+            vim.fn["mkdp#util#install_sync"]()
         end,
     },
     -- add this to your lua/plugins.lua, lua/plugins/init.lua,  or the file you keep your other plugins:
@@ -262,6 +265,12 @@ return {
         },
     },
     {
-        "github/copilot.vim",
+        "greggh/claude-code.nvim",
+        dependencies = {
+            "nvim-lua/plenary.nvim", -- Required for git operations
+        },
+        config = function()
+            require("claude-code").setup()
+        end,
     },
 }
