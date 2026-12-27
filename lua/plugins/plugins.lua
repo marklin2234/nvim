@@ -201,6 +201,12 @@ return {
         end,
     },
     {
+        "ibhagwan/fzf-lua",
+        keys = {
+            { "<leader><space>", false },
+        },
+    },
+    {
         "neovim/nvim-lspconfig",
         opts = {
             servers = {
